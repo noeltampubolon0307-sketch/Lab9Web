@@ -1,0 +1,13 @@
+# Tantangan 4: URL rewrite. Aktifkan juga USE_REWRITE = true di config/app.php
+# Syarat: mod_rewrite aktif dan AllowOverride All pada direktori project.
+RewriteEngine On
+
+# Sesuaikan jika aplikasi berada di sub-folder, contoh: RewriteBase /Lab9Web/project/
+RewriteBase /Lab9Web/project/
+
+# Jika file atau direktori fisik ada (CSS, JS, gambar), layani langsung
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Selain itu, arahkan ke router utama. QSA mempertahankan query string (?id=3)
+RewriteRule ^(.+)$ index.php?page=$1 [QSA,L]
